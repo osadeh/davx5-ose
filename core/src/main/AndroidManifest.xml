@@ -104,8 +104,6 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:scheme="caldav"/>
-                <data android:scheme="caldavs"/>
                 <data android:scheme="carddav"/>
                 <data android:scheme="carddavs"/>
                 <data android:scheme="davx5"/>
@@ -163,48 +161,20 @@
         </service>
         <service
             android:name=".sync.adapter.CalendarsSyncAdapterService"
-            android:exported="true"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="android.content.SyncAdapter"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.content.SyncAdapter"
-                android:resource="@xml/sync_calendars"/>
-        </service>
+            android:exported="false"
+            android:enabled="false"/>
         <service
             android:name=".sync.adapter.JtxSyncAdapterService"
-            android:exported="true"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="android.content.SyncAdapter"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.content.SyncAdapter"
-                android:resource="@xml/sync_notes"/>
-        </service>
+            android:exported="false"
+            android:enabled="false"/>
         <service
             android:name=".sync.adapter.OpenTasksSyncAdapterService"
-            android:exported="true"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="android.content.SyncAdapter"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.content.SyncAdapter"
-                android:resource="@xml/sync_opentasks"/>
-        </service>
+            android:exported="false"
+            android:enabled="false"/>
         <service
             android:name=".sync.adapter.TasksOrgSyncAdapterService"
-            android:exported="true"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="android.content.SyncAdapter"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.content.SyncAdapter"
-                android:resource="@xml/sync_tasks_org"/>
-        </service>
+            android:exported="false"
+            android:enabled="false"/>
 
         <!-- account type "DAVx⁵ Address book" -->
         <service

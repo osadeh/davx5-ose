@@ -105,14 +105,6 @@ class AccountRepository @Inject constructor(
                 RefreshCollectionsWorker.enqueue(context, id)
             }
 
-            if (config.calDAV != null) {
-                // insert CalDAV service
-                val id = insertService(accountName, Service.TYPE_CALDAV, config.calDAV)
-
-                // start CalDAV service detection (refresh collections)
-                RefreshCollectionsWorker.enqueue(context, id)
-            }
-
             // set up automatic sync (processes inserted services)
             automaticSyncManager.get().updateAutomaticSync(account)
 

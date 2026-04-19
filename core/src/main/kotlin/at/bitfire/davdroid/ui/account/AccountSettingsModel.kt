@@ -119,8 +119,8 @@ class AccountSettingsModel @AssistedInject constructor(
 
     private suspend fun reload() = withContext(defaultDispatcher) {
         val hasContactsSync = serviceDao.getByAccountAndType(account.name, Service.TYPE_CARDDAV) != null
-        val hasCalendarSync = serviceDao.getByAccountAndType(account.name, Service.TYPE_CALDAV) != null
-        val hasTasksSync = hasCalendarSync && tasksProvider != null
+        val hasCalendarSync = false
+        val hasTasksSync = false
 
         _uiState.value = UiState(
             hasContactsSync = hasContactsSync,

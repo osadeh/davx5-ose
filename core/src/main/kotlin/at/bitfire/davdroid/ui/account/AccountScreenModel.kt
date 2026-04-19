@@ -34,6 +34,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -135,9 +136,7 @@ class AccountScreenModel @AssistedInject constructor(
         viewModelScope
     )
 
-    val calDavSvc = serviceRepository
-        .getCalDavServiceFlow(account.name)
-        .stateIn(viewModelScope, initialValue = null, started = SharingStarted.Eagerly)
+    val calDavSvc: StateFlow<at.bitfire.davdroid.db.Service?> = MutableStateFlow<at.bitfire.davdroid.db.Service?>(null)
     private val bindableCalendarHomesets = getBindableHomesetsFromService(calDavSvc)
     val canCreateCalendar = bindableCalendarHomesets.map { homeSets ->
         homeSets.isNotEmpty()

@@ -350,16 +350,17 @@ fun AccountSettings_FromModel(
             )
         }
 
-        CalDavSettings(
-            timeRangePastDays = timeRangePastDays,
-            onUpdateTimeRangePastDays = onUpdateTimeRangePastDays,
-            defaultAlarmMinBefore = defaultAlarmMinBefore,
-            onUpdateDefaultAlarmMinBefore = onUpdateDefaultAlarmMinBefore,
-            manageCalendarColors = manageCalendarColors,
-            onUpdateManageCalendarColors = onUpdateManageCalendarColors,
-            eventColors = eventColors,
-            onUpdateEventColors = onUpdateEventColors,
-        )
+        if (hasCalendarsSync)
+            CalDavSettings(
+                timeRangePastDays = timeRangePastDays,
+                onUpdateTimeRangePastDays = onUpdateTimeRangePastDays,
+                defaultAlarmMinBefore = defaultAlarmMinBefore,
+                onUpdateDefaultAlarmMinBefore = onUpdateDefaultAlarmMinBefore,
+                manageCalendarColors = manageCalendarColors,
+                onUpdateManageCalendarColors = onUpdateManageCalendarColors,
+                eventColors = eventColors,
+                onUpdateEventColors = onUpdateEventColors,
+            )
 
         CardDavSettings(
             contactGroupMethod = contactGroupMethod,
