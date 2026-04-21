@@ -22,7 +22,7 @@ object ExternalUris {
     object Homepage {
 
         val baseUrl
-            get() = "https://www.davx5.com".toUri()
+            get() = "https://sirql.me".toUri()
 
         /** info page about DAVx5 Select */
         const val PATH_DAVX5_SELECT = "davx5-select"
@@ -34,9 +34,9 @@ object ExternalUris {
         const val PATH_TESTED_SERVICES = "tested-with"
         const val PATH_DOWNLOAD = "download"
 
-        const val PATH_ORGANIZATIONS = "organizations"
+//        const val PATH_ORGANIZATIONS = "organizations"
         const val PATH_ORGANIZATIONS_DAVX5_SELECT = "davx5-select"
-        const val PATH_ORGANIZATIONS_MANAGED = "managed-davx5"
+//        const val PATH_ORGANIZATIONS_MANAGED = "managed-davx5"
         const val PATH_ORGANIZATIONS_TRY_IT = "try-it-for-free"
     }
 
@@ -63,22 +63,6 @@ object ExternalUris {
         const val PATH_WEBDAV_MOUNTS = "webdav_mounts.html"
 
     }
-
-
-    /**
-     * URLs of DAVx5 social sites
-     */
-    object Social {
-
-        val discussionsUrl
-            get() = "https://github.com/bitfireAT/davx5-ose/discussions".toUri()
-
-        const val fediverseHandle = "@davx5app@fosstodon.org"
-        val fediverseUrl
-            get() = "https://fosstodon.org/@davx5app".toUri()
-
-    }
-
 
     // helpers
 

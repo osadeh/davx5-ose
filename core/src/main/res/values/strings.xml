@@ -5,7 +5,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- common strings -->
-    <string name="app_name" translatable="false">DAVx⁵</string>
+    <string name="app_name" translatable="false">Sirql</string>
 
     <string name="account_invalid">Account does not exist (anymore)</string>
     <string name="account_type" translatable="false">bitfire.at.davdroid</string>
@@ -143,20 +143,18 @@
     <string name="navigation_drawer_tools">Tools</string>
     <string name="navigation_drawer_external_links">External links</string>
     <string name="navigation_drawer_website">Web site</string>
-    <string name="navigation_drawer_manual">Manual</string>
     <string name="navigation_drawer_faq">FAQ</string>
-    <string name="navigation_drawer_managed">For organizations</string>
     <string name="navigation_drawer_community">Community</string>
     <string name="navigation_drawer_support_project">Support the project</string>
-    <string name="navigation_drawer_contribute">How to contribute</string>
     <string name="navigation_drawer_privacy_policy">Privacy policy</string>
-    <string name="account_list_welcome">Welcome to DAVx⁵!</string>
-    <string name="account_list_empty">Connect to your server and keep your calendars and contacts synchronized.</string>
+    <string name="account_list_welcome">Connect to you Sirkl</string>
+    <string name="account_list_empty">Interact with @sirqlbot on Telegram</string>
+
     <string name="accounts_sync_all">Sync all accounts</string>
-    <string name="keep_android_open"><![CDATA[Android’s openness is under threat. Learn how you can help at <a href="%s">keepandroidopen.org</a>.]]></string>
+    <string name="keep_android_open"><![CDATA[Android’s openness is under threat. Learn how you can help at <a href="bot">keepandroidopen.org</a>.]]></string>
 
     <!-- Sync warnings -->
-    <string name="sync_warning_no_notification_permission">Notifications disabled. You won\'t be notified about sync errors.</string>
+    <string name="sync_warning_no_notification_permission">Notifications disabled. You won\'t be notified about sync issues.</string>
     <string name="sync_warning_no_internet">Automatic synchronization not active (no verified Internet connection).</string>
     <string name="sync_warning_manage_connections">Manage connections</string>
     <string name="sync_warning_datasaver_enabled">Data saver enabled. Background synchronization is restricted.</string>

@@ -54,7 +54,6 @@ import androidx.core.net.toUri
 import at.bitfire.davdroid.R
 import at.bitfire.davdroid.ui.about.AboutActivity
 import at.bitfire.davdroid.ui.composable.AppTheme
-import at.bitfire.davdroid.ui.webdav.WebdavMountsActivity
 import kotlinx.coroutines.launch
 import java.net.URI
 
@@ -149,21 +148,6 @@ abstract class AccountsDrawerHandler {
         )
     }
 
-    @Composable
-    fun Tools() {
-        val context = LocalContext.current
-
-        MenuHeading(R.string.navigation_drawer_tools)
-        MenuEntry(
-            icon = Icons.Default.Storage,
-            title = stringResource(R.string.webdav_mounts_title),
-            onClick = {
-                context.startActivity(Intent(context, WebdavMountsActivity::class.java))
-            }
-        )
-    }
-
-
     // overridable actions
 
     open fun onBetaFeedback(
@@ -200,12 +184,6 @@ fun MenuHeading(text: String) {
 
 @Composable
 fun MenuHeading(@StringRes text: Int) = MenuHeading(stringResource(text))
-
-@Composable
-@Preview
-fun MenuHeading_Preview() {
-    MenuHeading("Tools")
-}
 
 @Composable
 fun MenuEntry(
