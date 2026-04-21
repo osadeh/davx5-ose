@@ -13,6 +13,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,21 +21,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BatterySaver
 import androidx.compose.material.icons.filled.DataSaverOn
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material.icons.filled.SignalCellularOff
 import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
@@ -420,24 +416,39 @@ fun AccountList(
                                         .fillMaxWidth()
                                 )
                         }
-
-                        Column(Modifier.padding(vertical = 12.dp)) {
-                            Icon(
-                                imageVector = Icons.Default.AccountCircle,
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .align(Alignment.CenterHorizontally)
-                                    .size(48.dp)
-                            )
-
-                            Text(
-                                text = account.name,
-                                style = MaterialTheme.typography.titleLarge,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier
-                                    .padding(top = 4.dp)
-                                    .fillMaxWidth()
-                            )
+                        Row() {
+                            Column(Modifier.padding(vertical = 4.dp)) {
+                                Image(
+                                    painterResource(R.drawable.ic_launcher_foreground),
+                                    contentDescription = null,
+                                    modifier = Modifier
+                                        .padding(start=8.dp)
+                                        .align(Alignment.Start)
+                                        .size(36.dp)
+                                )
+                            }
+                            Column(Modifier.padding(vertical = 4.dp)) {
+                                Text(
+                                    text = "Sirql Account",
+                                    style = MaterialTheme.typography.titleLarge,
+                                    textAlign = TextAlign.Left,
+                                    modifier = Modifier
+                                        .padding(start=4.dp, top = 5.dp)
+                                        .fillMaxWidth()
+                                )
+                            }
+                        }
+                        Row() {
+                            Column(Modifier.padding(vertical = 2.dp)) {
+                                Text(
+                                    text = account.name,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    textAlign = TextAlign.Left,
+                                    modifier = Modifier
+                                        .padding(start = 12.dp, bottom = 4.dp)
+                                        .fillMaxWidth()
+                                )
+                            }
                         }
                     }
                 }

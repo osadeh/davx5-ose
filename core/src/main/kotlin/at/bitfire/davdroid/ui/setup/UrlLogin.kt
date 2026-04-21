@@ -117,6 +117,7 @@ fun UrlLoginScreen(
 
             OutlinedTextField(
                 value = url,
+                enabled=false,
                 onValueChange = onSetUrl,
                 label = { Text(stringResource(R.string.login_base_url)) },
                 placeholder = { Text("dav.example.com/path") },
@@ -135,6 +136,7 @@ fun UrlLoginScreen(
 
             OutlinedTextField(
                 value = username,
+                enabled=false,
                 onValueChange = onSetUsername,
                 label = { Text(stringResource(R.string.login_user_name)) },
                 singleLine = true,
@@ -150,6 +152,7 @@ fun UrlLoginScreen(
 
             PasswordTextField(
                 password = password,
+                enabled=false,
                 labelText = stringResource(R.string.login_password),
                 leadingIcon = {
                     Icon(Icons.Default.Password, null)
