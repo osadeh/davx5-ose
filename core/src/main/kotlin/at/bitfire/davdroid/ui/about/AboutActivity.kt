@@ -117,14 +117,14 @@ class AboutActivity: AppCompatActivity() {
                                     modifier = Modifier.padding(8.dp)
                                 )
                             }
-                            Tab(state.currentPage == 1, onClick = {
-                                scope.launch { state.scrollToPage(1) }
-                            }) {
-                                Text(
-                                    stringResource(R.string.about_translations),
-                                    modifier = Modifier.padding(8.dp)
-                                )
-                            }
+//                            Tab(state.currentPage == 1, onClick = {
+//                                scope.launch { state.scrollToPage(1) }
+//                            }) {
+//                                Text(
+//                                    stringResource(R.string.about_translations),
+//                                    modifier = Modifier.padding(8.dp)
+//                                )
+//                            }
                             Tab(state.currentPage == 2, onClick = {
                                 scope.launch { state.scrollToPage(2) }
                             }) {
@@ -148,14 +148,14 @@ class AboutActivity: AppCompatActivity() {
                                     versionCode = model.versionCode,
                                     licenseInfoProvider = licenseInfoProvider.getOrNull()
                                 )
-                                1 -> {
-                                    val weblateTranslators by model.weblateTranslators.collectAsStateWithLifecycle("")
-                                    val transifexTranslators by model.transifexTranslators.collectAsStateWithLifecycle("")
-                                    TranslationsTab(
-                                        weblateTranslators = weblateTranslators,
-                                        transifexTranslators = transifexTranslators
-                                    )
-                                }
+//                                1 -> {
+//                                    val weblateTranslators by model.weblateTranslators.collectAsStateWithLifecycle("")
+//                                    val transifexTranslators by model.transifexTranslators.collectAsStateWithLifecycle("")
+//                                    TranslationsTab(
+//                                        weblateTranslators = weblateTranslators,
+//                                        transifexTranslators = transifexTranslators
+//                                    )
+//                                }
 
                                 2 -> LibrariesContainer(
                                     modifier = Modifier.fillMaxSize(),

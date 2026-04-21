@@ -200,39 +200,40 @@ fun AccountsScreen(
                         }
                     )
                 },
-                floatingActionButton = {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        if (showAddAccount == AccountsModel.FABStyle.WithText)
-                            ExtendedFloatingActionButton(
-                                text = { Text(stringResource(R.string.login_add_account)) },
-                                icon = { Icon(Icons.Filled.Add, stringResource(R.string.login_add_account)) },
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary,
-                                onClick = onAddAccount
-                            )
-                        else if (showAddAccount == AccountsModel.FABStyle.Standard)
-                            FloatingActionButton(
-                                onClick = onAddAccount,
-                                containerColor = MaterialTheme.colorScheme.secondary,
-                                contentColor = MaterialTheme.colorScheme.onSecondary
-                            ) {
-                                Icon(Icons.Filled.Add, stringResource(R.string.login_add_account))
-                            }
-
-                        if (showSyncAll)
-                            FloatingActionButton(
-                                onClick = onSyncAll,
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary,
-                                modifier = Modifier.padding(top = 24.dp)
-                            ) {
-                                Icon(
-                                    Icons.Default.Sync,
-                                    contentDescription = stringResource(R.string.accounts_sync_all)
-                                )
-                            }
-                    }
-                },
+                // osadeh: disabled Add Account button
+//                floatingActionButton = {
+//                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+//                        if (showAddAccount == AccountsModel.FABStyle.WithText)
+//                            ExtendedFloatingActionButton(
+//                                text = { Text(stringResource(R.string.login_add_account)) },
+//                                icon = { Icon(Icons.Filled.Add, stringResource(R.string.login_add_account)) },
+//                                containerColor = MaterialTheme.colorScheme.primary,
+//                                contentColor = MaterialTheme.colorScheme.onPrimary,
+//                                onClick = onAddAccount
+//                            )
+//                        else if (showAddAccount == AccountsModel.FABStyle.Standard)
+//                            FloatingActionButton(
+//                                onClick = onAddAccount,
+//                                containerColor = MaterialTheme.colorScheme.secondary,
+//                                contentColor = MaterialTheme.colorScheme.onSecondary
+//                            ) {
+//                                Icon(Icons.Filled.Add, stringResource(R.string.login_add_account))
+//                            }
+//
+//                        if (showSyncAll)
+//                            FloatingActionButton(
+//                                onClick = onSyncAll,
+//                                containerColor = MaterialTheme.colorScheme.primary,
+//                                contentColor = MaterialTheme.colorScheme.onPrimary,
+//                                modifier = Modifier.padding(top = 24.dp)
+//                            ) {
+//                                Icon(
+//                                    Icons.Default.Sync,
+//                                    contentDescription = stringResource(R.string.accounts_sync_all)
+//                                )
+//                            }
+//                    }
+//                },
                 snackbarHost = { SnackbarHost(snackbarHostState) }
             ) { padding ->
                 PullToRefreshBox(
