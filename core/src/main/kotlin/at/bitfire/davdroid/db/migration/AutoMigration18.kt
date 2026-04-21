@@ -11,7 +11,6 @@ import androidx.room.RenameColumn
 import androidx.room.migration.AutoMigrationSpec
 import androidx.sqlite.db.SupportSQLiteDatabase
 import at.bitfire.davdroid.sync.SyncDataType
-import at.bitfire.ical4android.TaskProvider
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -46,9 +45,6 @@ class AutoMigration18 @Inject constructor() : AutoMigrationSpec {
                 val dataType = when (authority) {
                     ContactsContract.AUTHORITY -> SyncDataType.CONTACTS.name
                     CalendarContract.AUTHORITY -> SyncDataType.EVENTS.name
-                    TaskProvider.ProviderName.JtxBoard.authority,
-                    TaskProvider.ProviderName.TasksOrg.authority,
-                    TaskProvider.ProviderName.OpenTasks.authority -> SyncDataType.TASKS.name
                     else -> {
                         db.execSQL("DELETE FROM syncstats WHERE id = ?", arrayOf(id))
                         continue

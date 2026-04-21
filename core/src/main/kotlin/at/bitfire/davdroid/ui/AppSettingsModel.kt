@@ -18,7 +18,6 @@ import at.bitfire.davdroid.push.PushRegistrationManager
 import at.bitfire.davdroid.repository.PreferenceRepository
 import at.bitfire.davdroid.settings.Settings
 import at.bitfire.davdroid.settings.SettingsManager
-import at.bitfire.davdroid.sync.TasksAppManager
 import at.bitfire.davdroid.ui.intro.BackupsPage
 import at.bitfire.davdroid.ui.intro.BatteryOptimizationsPageModel
 import at.bitfire.davdroid.util.PermissionUtils
@@ -45,7 +44,6 @@ class AppSettingsModel @Inject constructor(
     private val preferences: PreferenceRepository,
     private val pushRegistrationManager: PushRegistrationManager,
     private val settings: SettingsManager,
-    tasksAppManager: TasksAppManager
 ) : ViewModel() {
 
     // debugging
@@ -109,17 +107,7 @@ class AppSettingsModel @Inject constructor(
     }
 
 
-    // tasks
-
     private val pm: PackageManager = context.packageManager
-    private val appInfoFlow = tasksAppManager.currentProviderFlow().map { tasksProvider ->
-        tasksProvider?.packageName?.let { pkgName ->
-            pm.getApplicationInfo(pkgName, 0)
-        }
-    }
-    val tasksAppName = appInfoFlow.map { it?.loadLabel(pm)?.toString() }
-    val tasksAppIcon = appInfoFlow.map { it?.loadIcon(pm) }
-
 
     // push
 

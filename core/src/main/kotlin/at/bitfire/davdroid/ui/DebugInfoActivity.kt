@@ -21,16 +21,13 @@ import androidx.core.content.FileProvider
 import androidx.core.content.IntentCompat
 import at.bitfire.davdroid.R
 import at.bitfire.davdroid.sync.SyncDataType
-import at.bitfire.davdroid.sync.TasksAppManager
 import at.bitfire.ical4android.TaskProvider
 import at.techbee.jtx.JtxContract
 import com.google.common.base.Ascii
-import dagger.Lazy
 import dagger.hilt.android.AndroidEntryPoint
 import okhttp3.HttpUrl
 import java.io.File
 import java.time.Instant
-import javax.inject.Inject
 
 /**
  * Debug info activity. Provides verbose information for debugging and support. Should enable users
@@ -44,9 +41,6 @@ import javax.inject.Inject
  */
 @AndroidEntryPoint
 class DebugInfoActivity: AppCompatActivity() {
-
-    @Inject
-    lateinit var tasksAppManager: Lazy<TasksAppManager>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

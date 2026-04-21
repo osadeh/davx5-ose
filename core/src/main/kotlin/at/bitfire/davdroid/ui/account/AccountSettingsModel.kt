@@ -18,7 +18,6 @@ import at.bitfire.davdroid.settings.Credentials
 import at.bitfire.davdroid.settings.SettingsManager
 import at.bitfire.davdroid.sync.ResyncType
 import at.bitfire.davdroid.sync.SyncDataType
-import at.bitfire.davdroid.sync.TasksAppManager
 import at.bitfire.davdroid.sync.worker.SyncWorkerManager
 import at.bitfire.vcard4android.GroupMethod
 import dagger.assisted.Assisted
@@ -52,7 +51,6 @@ class AccountSettingsModel @AssistedInject constructor(
     private val oAuthIntegration: OAuthIntegration,
     private val settings: SettingsManager,
     private val syncWorkerManager: SyncWorkerManager,
-    private val tasksAppManager: TasksAppManager
 ): ViewModel(), SettingsManager.OnChangeListener {
 
     @AssistedFactory
@@ -68,8 +66,6 @@ class AccountSettingsModel @AssistedInject constructor(
         val syncIntervalContacts: Long? = null,
         val hasCalendarsSync: Boolean = false,
         val syncIntervalCalendars: Long? = null,
-        val hasTasksSync: Boolean = false,
-        val syncIntervalTasks: Long? = null,
 
         val syncWifiOnly: Boolean = false,
         val syncWifiOnlySSIDs: List<String>? = null,
@@ -90,8 +86,6 @@ class AccountSettingsModel @AssistedInject constructor(
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
 
     private val serviceDao = db.serviceDao()
-    private val tasksProvider
-        get() = tasksAppManager.currentProvider()
 
     /**
      * Only acquire account settings on a worker thread!
@@ -127,8 +121,6 @@ class AccountSettingsModel @AssistedInject constructor(
             syncIntervalContacts = accountSettings.getSyncInterval(SyncDataType.CONTACTS),
             hasCalendarsSync = hasCalendarSync,
             syncIntervalCalendars = accountSettings.getSyncInterval(SyncDataType.EVENTS),
-            hasTasksSync = hasTasksSync,
-            syncIntervalTasks = accountSettings.getSyncInterval(SyncDataType.TASKS),
 
             syncWifiOnly = accountSettings.getSyncWifiOnly(),
             syncWifiOnlySSIDs = accountSettings.getSyncWifiOnlySSIDs(),
@@ -157,13 +149,6 @@ class AccountSettingsModel @AssistedInject constructor(
     fun updateCalendarSyncInterval(syncInterval: Long) {
         CoroutineScope(defaultDispatcher).launch {
             accountSettings.setSyncInterval(SyncDataType.EVENTS, syncInterval.takeUnless { it == -1L })
-            reload()
-        }
-    }
-
-    fun updateTasksSyncInterval(syncInterval: Long) {
-        CoroutineScope(defaultDispatcher).launch {
-            accountSettings.setSyncInterval(SyncDataType.TASKS, syncInterval.takeUnless { it == -1L })
             reload()
         }
     }

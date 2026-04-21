@@ -20,21 +20,16 @@ import at.bitfire.davdroid.push.PushNotificationManager
 import at.bitfire.davdroid.settings.AccountSettings
 import at.bitfire.davdroid.sync.AddressBookSyncer
 import at.bitfire.davdroid.sync.CalendarSyncer
-import at.bitfire.davdroid.sync.JtxSyncer
 import at.bitfire.davdroid.sync.ResyncType
 import at.bitfire.davdroid.sync.SyncConditions
 import at.bitfire.davdroid.sync.SyncDataType
 import at.bitfire.davdroid.sync.SyncResult
-import at.bitfire.davdroid.sync.TaskSyncer
-import at.bitfire.davdroid.sync.TasksAppManager
 import at.bitfire.davdroid.sync.account.InvalidAccountException
 import at.bitfire.davdroid.sync.worker.BaseSyncWorker.Companion.NO_RESYNC
 import at.bitfire.davdroid.sync.worker.BaseSyncWorker.Companion.RESYNC_ENTRIES
 import at.bitfire.davdroid.sync.worker.BaseSyncWorker.Companion.RESYNC_LIST
 import at.bitfire.davdroid.sync.worker.BaseSyncWorker.Companion.commonTag
 import at.bitfire.davdroid.ui.NotificationRegistry
-import at.bitfire.ical4android.TaskProvider
-import dagger.Lazy
 import kotlinx.coroutines.delay
 import java.util.Collections
 import java.util.logging.Level
@@ -56,9 +51,6 @@ abstract class BaseSyncWorker(
     lateinit var calendarSyncer: CalendarSyncer.Factory
 
     @Inject
-    lateinit var jtxSyncer: JtxSyncer.Factory
-
-    @Inject
     lateinit var logger: Logger
 
     @Inject
@@ -69,13 +61,6 @@ abstract class BaseSyncWorker(
 
     @Inject
     lateinit var syncConditionsFactory: SyncConditions.Factory
-
-    @Inject
-    lateinit var tasksAppManager: Lazy<TasksAppManager>
-
-    @Inject
-    lateinit var taskSyncer: TaskSyncer.Factory
-
 
     override suspend fun doWork(): Result {
         // ensure we got the required arguments
@@ -159,18 +144,8 @@ abstract class BaseSyncWorker(
             SyncDataType.EVENTS ->
                 calendarSyncer.create(account, resyncType, syncResult)
             SyncDataType.TASKS -> {
-                val currentProvider = tasksAppManager.get().currentProvider()
-                when (currentProvider) {
-                    TaskProvider.ProviderName.JtxBoard ->
-                        jtxSyncer.create(account, resyncType, syncResult)
-                    TaskProvider.ProviderName.OpenTasks,
-                    TaskProvider.ProviderName.TasksOrg ->
-                        taskSyncer.create(account, currentProvider, resyncType, syncResult)
-                    else -> {
-                        logger.warning("No valid tasks provider found, aborting sync")
-                        return Result.failure()
-                    }
-                }
+                // TODO: osadeh remove
+                return Result.failure()
             }
         }
 

@@ -26,7 +26,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.SyncProblem
 import androidx.compose.material.icons.filled.Wifi
-import androidx.compose.material.icons.outlined.Task
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -107,9 +106,6 @@ fun AccountSettingsScreen(
             hasCalendarsSync = uiState.hasCalendarsSync,
             calendarSyncInterval = uiState.syncIntervalCalendars,
             onUpdateCalendarSyncInterval = model::updateCalendarSyncInterval,
-            hasTasksSync = uiState.hasTasksSync,
-            tasksSyncInterval = uiState.syncIntervalTasks,
-            onUpdateTasksSyncInterval = model::updateTasksSyncInterval,
             syncOnlyOnWifi = uiState.syncWifiOnly,
             onUpdateSyncOnlyOnWifi = model::updateSyncWifiOnly,
             onlyOnSsids = uiState.syncWifiOnlySSIDs,
@@ -160,9 +156,6 @@ fun AccountSettingsScreen(
     hasCalendarsSync: Boolean,
     calendarSyncInterval: Long?,
     onUpdateCalendarSyncInterval: ((Long) -> Unit) = {},
-    hasTasksSync: Boolean,
-    tasksSyncInterval: Long?,
-    onUpdateTasksSyncInterval: ((Long) -> Unit) = {},
     syncOnlyOnWifi: Boolean,
     onUpdateSyncOnlyOnWifi: (Boolean) -> Unit = {},
     onlyOnSsids: List<String>?,
@@ -242,9 +235,6 @@ fun AccountSettingsScreen(
                 hasCalendarsSync = hasCalendarsSync,
                 calendarSyncInterval = calendarSyncInterval,
                 onUpdateCalendarSyncInterval = onUpdateCalendarSyncInterval,
-                hasTasksSync = hasTasksSync,
-                taskSyncInterval = tasksSyncInterval,
-                onUpdateTaskSyncInterval = onUpdateTasksSyncInterval,
                 syncOnlyOnWifi = syncOnlyOnWifi,
                 onUpdateSyncOnlyOnWifi = onUpdateSyncOnlyOnWifi,
                 onlyOnSsids = onlyOnSsids,
@@ -289,9 +279,6 @@ fun AccountSettings_FromModel(
     hasCalendarsSync: Boolean,
     calendarSyncInterval: Long?,
     onUpdateCalendarSyncInterval: ((Long) -> Unit) = {},
-    hasTasksSync: Boolean,
-    taskSyncInterval: Long?,
-    onUpdateTaskSyncInterval: ((Long) -> Unit) = {},
     syncOnlyOnWifi: Boolean,
     onUpdateSyncOnlyOnWifi: (Boolean) -> Unit = {},
     onlyOnSsids: List<String>?,
@@ -329,9 +316,6 @@ fun AccountSettings_FromModel(
             hasCalendarsSync = hasCalendarsSync,
             calendarSyncInterval = calendarSyncInterval,
             onUpdateCalendarSyncInterval = onUpdateCalendarSyncInterval,
-            hasTasksSync = hasTasksSync,
-            taskSyncInterval = taskSyncInterval,
-            onUpdateTaskSyncInterval = onUpdateTaskSyncInterval,
             syncOnlyOnWifi = syncOnlyOnWifi,
             onUpdateSyncOnlyOnWifi = onUpdateSyncOnlyOnWifi,
             onlyOnSsids = onlyOnSsids,
@@ -379,9 +363,6 @@ fun SyncSettings(
     hasCalendarsSync: Boolean,
     calendarSyncInterval: Long?,
     onUpdateCalendarSyncInterval: ((Long) -> Unit) = {},
-    hasTasksSync: Boolean,
-    taskSyncInterval: Long?,
-    onUpdateTaskSyncInterval: ((Long) -> Unit) = {},
     syncOnlyOnWifi: Boolean,
     onUpdateSyncOnlyOnWifi: (Boolean) -> Unit = {},
     onlyOnSsids: List<String>?,
@@ -407,13 +388,6 @@ fun SyncSettings(
                 name = R.string.settings_sync_interval_calendars,
                 syncInterval = calendarSyncInterval,
                 onUpdateSyncInterval = onUpdateCalendarSyncInterval
-            )
-        if (hasTasksSync)
-            SyncIntervalSetting(
-                icon = Icons.Outlined.Task,
-                name = R.string.settings_sync_interval_tasks,
-                syncInterval = taskSyncInterval,
-                onUpdateSyncInterval = onUpdateTaskSyncInterval
             )
 
         SwitchSetting(
@@ -774,9 +748,6 @@ fun AccountSettingsScreen_Preview() {
             hasCalendarsSync = true,
             calendarSyncInterval = 50000L,
             onUpdateCalendarSyncInterval = {},
-            hasTasksSync = true,
-            tasksSyncInterval = 900000L,
-            onUpdateTasksSyncInterval = {},
             syncOnlyOnWifi = true,
             onUpdateSyncOnlyOnWifi = {},
             onlyOnSsids = listOf("HeyWifi", "Another"),
