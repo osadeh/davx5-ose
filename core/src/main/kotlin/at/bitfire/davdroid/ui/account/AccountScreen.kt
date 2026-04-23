@@ -4,35 +4,25 @@
 
 import android.Manifest
 import android.accounts.Account
-import android.annotation.SuppressLint
 import android.content.Intent
+import android.provider.ContactsContract
 import android.widget.Toast
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionLayout
-import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.Contacts
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DriveFileRenameOutline
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.SyncProblem
-import androidx.compose.material.icons.outlined.RuleFolder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -45,13 +35,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -59,15 +45,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
@@ -173,7 +156,7 @@ fun AccountScreen(
     )
 }
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountScreen(
     accountName: String,
@@ -237,22 +220,7 @@ fun AccountScreen(
             }
         }
 
-        // tabs calculation
-        var nextIdx = -1
-
-        @Suppress("KotlinConstantConditions")
-        val idxCalDav: Int? = if (hasCalDav) ++nextIdx else null
-        val idxCardDav: Int? = if (hasCardDav) ++nextIdx else null
-        val idxWebcal: Int? = if (hasWebcal) ++nextIdx else null
-        val nrPages =
-            (if (idxCalDav != null) 1 else 0) +
-                    (if (idxCardDav != null) 1 else 0) +
-                    (if (idxWebcal != null) 1 else 0)
-        val pagerState = key(nrPages) { rememberPagerState(pageCount = { nrPages }) }
-
-        val calDavScrollState = rememberLazyListState()
         val cardDavScrollState = rememberLazyListState()
-        val webcalScrollState = rememberLazyListState()
 
         Scaffold(
             topBar = {
@@ -263,25 +231,29 @@ fun AccountScreen(
                         }
                     },
                     title = {
-                        Text(
-                            text = accountName,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        Column {
+                            Text(
+                                stringResource(R.string.account_my_sirql),
+                                style = MaterialTheme.typography.titleLarge,
+                                maxLines = 1
+                            )
+                            Text(
+                                accountName,
+                                style = MaterialTheme.typography.bodySmall,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+
                     },
                     actions = {
                         AccountScreen_Actions(
                             accountName = accountName,
                             canCreateAddressBook = canCreateAddressBook,
                             onCreateAddressBook = onCreateAddressBook,
-                            canCreateCalendar = canCreateCalendar,
-                            onCreateCalendar = onCreateCalendar,
                             showOnlyPersonal = showOnlyPersonal,
                             showOnlyPersonalLocked = showOnlyPersonalLocked,
                             onSetShowOnlyPersonal = onSetShowOnlyPersonal,
-                            currentPage = pagerState.currentPage,
-                            idxCardDav = idxCardDav,
-                            idxCalDav = idxCalDav,
                             onRenameAccount = onRenameAccount,
                             onDeleteAccount = onDeleteAccount,
                             onAccountSettings = onAccountSettings
@@ -290,228 +262,57 @@ fun AccountScreen(
                 )
             },
             floatingActionButton = {
-                Column(horizontalAlignment = Alignment.End) {
+                Row() {
                     ExtendedFloatingActionButton(
                         text = {
-                            Text(stringResource(R.string.account_refresh_collections))
+                            Text(stringResource(R.string.account_synchronize_now))
                         },
                         icon = {
-                            Icon(Icons.Outlined.RuleFolder, stringResource(R.string.account_refresh_collections))
+                            Icon(Icons.Default.Sync, stringResource(R.string.account_synchronize_now))
                         },
-                        onClick = onRefreshCollections,
-                        containerColor = MaterialTheme.colorScheme.secondary,
-                        contentColor = MaterialTheme.colorScheme.onSecondary,
-                        modifier = Modifier.padding(bottom = 16.dp)
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.padding(end = 4.dp),
+                        onClick = onSync
                     )
 
-                    if (pagerState.currentPage == idxCardDav || pagerState.currentPage == idxCalDav)
-                        ExtendedFloatingActionButton(
-                            text = {
-                                Text(stringResource(R.string.account_synchronize_now))
-                            },
-                            icon = {
-                                Icon(Icons.Default.Sync, stringResource(R.string.account_synchronize_now))
-                            },
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary,
-                            onClick = onSync
-                        )
+                    ExtendedFloatingActionButton(
+                        text = {
+                            Text(stringResource(R.string.account_open_contacts_app))
+                        },
+                        icon = {
+                            Icon(Icons.Default.Contacts, contentDescription = "Contacts")
+                        },
+                        onClick = {
+                            val intent = Intent(Intent.ACTION_VIEW).apply {
+                                type = ContactsContract.Contacts.CONTENT_TYPE
+                            }
+                            context.startActivity(intent)
+                        },
+                        containerColor = MaterialTheme.colorScheme.secondary,
+                        contentColor = MaterialTheme.colorScheme.onSecondary,
+                        modifier = Modifier.padding(start = 4.dp),
+                    )
                 }
             },
             snackbarHost = {
                 SnackbarHost(snackbarHostState)
             }
         ) { padding ->
-            Column(
+            PullToRefreshBox(
+                isRefreshing = isRefreshing,
+                onRefresh = { isRefreshing = true; onSync() },
                 modifier = Modifier.padding(padding)
             ) {
-                if (nrPages > 0) {
-                    SharedTransitionLayout {
-                        val idxCurrentPage = pagerState.currentPage
-
-                        // The icon shall be shown when the scroll state is at the top (= we can't scroll backward)
-                        val currentPageScrollState = when (idxCurrentPage) {
-                            idxCalDav -> calDavScrollState
-                            idxCardDav -> cardDavScrollState
-                            idxWebcal -> webcalScrollState
-                            else -> null
-                        }
-                        AnimatedContent(
-                            targetState = currentPageScrollState?.canScrollBackward != true
-                        ) { showIcon ->
-                            PrimaryTabRow(selectedTabIndex = idxCurrentPage) {
-                                if (idxCalDav != null)
-                                    AccountScreen_Tab(
-                                        selected = idxCurrentPage == idxCalDav,
-                                        showIcon = showIcon,
-                                        icon = Icons.Default.CalendarToday,
-                                        text = stringResource(R.string.account_caldav),
-                                        animatedVisibilityScope = this@AnimatedContent,
-                                        sharedTransitionScope = this@SharedTransitionLayout,
-                                    ) {
-                                        scope.launch {
-                                            pagerState.scrollToPage(idxCalDav)
-                                        }
-                                    }
-
-                                if (idxCardDav != null)
-                                    AccountScreen_Tab(
-                                        selected = idxCurrentPage == idxCardDav,
-                                        showIcon = showIcon,
-                                        icon = Icons.Default.Group,
-                                        text = stringResource(R.string.account_carddav),
-                                        animatedVisibilityScope = this@AnimatedContent,
-                                        sharedTransitionScope = this@SharedTransitionLayout,
-                                    ) {
-                                        scope.launch {
-                                            pagerState.scrollToPage(idxCardDav)
-                                        }
-                                    }
-
-                                if (idxWebcal != null)
-                                    AccountScreen_Tab(
-                                        selected = idxCurrentPage == idxWebcal,
-                                        showIcon = showIcon,
-                                        icon = Icons.Default.Link,
-                                        text = stringResource(R.string.account_webcal),
-                                        animatedVisibilityScope = this@AnimatedContent,
-                                        sharedTransitionScope = this@SharedTransitionLayout,
-                                    ) {
-                                        scope.launch {
-                                            pagerState.scrollToPage(idxWebcal)
-                                        }
-                                    }
-                            }
-                        }
-                    }
-
-                    HorizontalPager(
-                        pagerState,
-                        verticalAlignment = Alignment.Top,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                    ) { index ->
-                        PullToRefreshBox(
-                            isRefreshing = isRefreshing,
-                            onRefresh = { isRefreshing = true; onSync() }
-                        ) {
-                            when (index) {
-                                idxCardDav ->
-                                    AccountScreen_ServiceTab(
-                                        requiredPermissions = listOf(Manifest.permission.WRITE_CONTACTS),
-                                        progress = cardDavProgress,
-                                        collections = addressBooks,
-                                        onUpdateCollectionSync = onUpdateCollectionSync,
-                                        onCollectionDetails = onCollectionDetails,
-                                        state = cardDavScrollState
-                                    )
-
-                                idxCalDav -> {
-                                    val permissions = mutableListOf(Manifest.permission.WRITE_CALENDAR)
-                                    if (currentTasksProvider != null)
-                                        permissions += currentTasksProvider.permissions
-                                    AccountScreen_ServiceTab(
-                                        requiredPermissions = permissions,
-                                        progress = calDavProgress,
-                                        collections = calendars,
-                                        onUpdateCollectionSync = onUpdateCollectionSync,
-                                        onCollectionDetails = onCollectionDetails,
-                                        state = calDavScrollState
-                                    )
-                                }
-
-                                idxWebcal -> {
-                                    @SuppressLint("LocalContextGetResourceValueCall")
-                                    LaunchedEffect(showNoWebcalApp) {
-                                        if (showNoWebcalApp) {
-                                            if (snackbarHostState.showSnackbar(
-                                                    message = context.getString(R.string.account_no_webcal_handler_found),
-                                                    actionLabel = context.getString(R.string.account_install_icsx5),
-                                                    duration = SnackbarDuration.Long
-                                                ) == SnackbarResult.ActionPerformed
-                                            ) {
-                                                val installIntent = Intent(
-                                                    Intent.ACTION_VIEW,
-                                                    "market://details?id=at.bitfire.icsdroid".toUri()
-                                                )
-                                                if (context.packageManager.resolveActivity(installIntent, 0) != null)
-                                                    context.startActivity(installIntent)
-                                            }
-                                            resetShowNoWebcalApp()
-                                        }
-                                    }
-
-                                    Column {
-                                        Text(
-                                            stringResource(R.string.account_webcal_external_app),
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            modifier = Modifier.padding(top = 8.dp, start = 8.dp, end = 8.dp)
-                                        )
-
-                                        AccountScreen_ServiceTab(
-                                            requiredPermissions = listOf(Manifest.permission.WRITE_CALENDAR),
-                                            progress = calDavProgress,
-                                            collections = subscriptions,
-                                            onSubscribe = onSubscribe,
-                                            state = webcalScrollState
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                AccountScreen_ServiceTab(
+                    requiredPermissions = listOf(Manifest.permission.WRITE_CONTACTS),
+                    progress = cardDavProgress,
+                    collections = addressBooks,
+                    onUpdateCollectionSync = onUpdateCollectionSync,
+                    onCollectionDetails = onCollectionDetails,
+                    state = cardDavScrollState
+                )
             }
-        }
-    }
-}
-
-@Composable
-@OptIn(ExperimentalSharedTransitionApi::class)
-fun AccountScreen_Tab(
-    selected: Boolean,
-    showIcon: Boolean,
-    icon: ImageVector,
-    text: String,
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope,
-    onClick: () -> Unit,
-) {
-    with(sharedTransitionScope) {
-        if (showIcon) {
-            Tab(
-                selected = selected,
-                onClick = onClick,
-                icon = { Icon(imageVector = icon, contentDescription = text) },
-                text = {
-                    Text(
-                        text,
-                        modifier = Modifier
-                            .sharedBounds(
-                                rememberSharedContentState(key = text),
-                                animatedVisibilityScope = animatedVisibilityScope,
-                            )
-                            .padding(8.dp)
-                    )
-                }
-            )
-        } else {
-            Tab(
-                selected = selected,
-                onClick = onClick,
-                content = {
-                    Text(
-                        text,
-                        modifier = Modifier
-                            .sharedBounds(
-                                rememberSharedContentState(key = text),
-                                animatedVisibilityScope = animatedVisibilityScope,
-                            )
-                            .padding(8.dp)
-                    )
-                }
-            )
         }
     }
 }
@@ -521,14 +322,9 @@ fun AccountScreen_Actions(
     accountName: String,
     canCreateAddressBook: Boolean,
     onCreateAddressBook: () -> Unit,
-    canCreateCalendar: Boolean,
-    onCreateCalendar: () -> Unit,
     showOnlyPersonal: Boolean,
     showOnlyPersonalLocked: Boolean,
     onSetShowOnlyPersonal: (showOnlyPersonal: Boolean) -> Unit,
-    currentPage: Int,
-    idxCardDav: Int?,
-    idxCalDav: Int?,
     onRenameAccount: (newName: String) -> Unit,
     onDeleteAccount: () -> Unit,
     onAccountSettings: () -> Unit
@@ -547,11 +343,8 @@ fun AccountScreen_Actions(
         expanded = overflowOpen,
         onDismissRequest = { overflowOpen = false }
     ) {
-        // TAB-SPECIFIC ACTIONS
-
-        // create collection
-        if (currentPage == idxCardDav && canCreateAddressBook) {
-            // create address book
+        // create address book
+        if (canCreateAddressBook) {
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
@@ -565,24 +358,6 @@ fun AccountScreen_Actions(
                 },
                 onClick = {
                     onCreateAddressBook()
-                    overflowOpen = false
-                }
-            )
-        } else if (currentPage == idxCalDav && canCreateCalendar) {
-            // create calendar
-            DropdownMenuItem(
-                leadingIcon = {
-                    Icon(
-                        Icons.Default.CreateNewFolder,
-                        contentDescription = stringResource(R.string.create_calendar),
-                        modifier = Modifier.padding(end = 8.dp)
-                    )
-                },
-                text = {
-                    Text(stringResource(R.string.create_calendar))
-                },
-                onClick = {
-                    onCreateCalendar()
                     overflowOpen = false
                 }
             )
@@ -693,6 +468,7 @@ fun AccountScreen_ServiceTab(
                     .alpha(progressAlpha)
                     .fillMaxWidth()
             )
+
             AccountProgress.Pending,
             AccountProgress.Idle -> ProgressBar(
                 progress = { 1f },

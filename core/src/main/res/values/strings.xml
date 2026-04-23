@@ -140,7 +140,7 @@
     <string name="navigation_drawer_community">Community</string>
     <string name="navigation_drawer_support_project">Support the project</string>
     <string name="navigation_drawer_privacy_policy">Privacy policy</string>
-    <string name="account_list_welcome">Connect to you Sirql</string>
+    <string name="account_list_welcome">Connect to your Sirql</string>
     <string name="account_list_empty">Interact with @sirqlbot on Telegram</string>
 
     <string name="accounts_sync_all">Sync all accounts</string>
@@ -228,6 +228,7 @@
     <string name="app_settings_reset_hints_success">All hints will be shown again</string>
 
     <!-- AccountScreen -->
+    <string name="account_my_sirql">My Sirql</string>
     <string name="account_invalid_account">Account has been removed</string>
     <string name="account_carddav">Contacts</string>
     <string name="account_caldav">CalDAV</string>
@@ -253,7 +254,7 @@
     <string name="account_task_list">tasks</string>
     <string name="account_only_personal">Show only personal</string>
     <string name="account_refresh_collections">Refresh list</string>
-    <string name="account_open_contacts_app">See my Contacts</string>
+    <string name="account_open_contacts_app">Open Contacts</string>
     <string name="account_webcal_external_app">Webcal subscriptions can be synchronized with external apps.</string>
     <string name="account_no_webcal_handler_found">No Webcal-capable app found</string>
     <string name="account_install_icsx5">Install ICSx⁵</string>

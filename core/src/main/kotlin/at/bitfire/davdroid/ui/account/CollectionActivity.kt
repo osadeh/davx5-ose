@@ -31,7 +31,7 @@ class CollectionActivity: AppCompatActivity() {
             CollectionScreen(
                 collectionId = collectionId,
                 onFinish = ::finish,
-                onNavUp = ::onSupportNavigateUp
+                onNavUp = ::finish
             )
         }
     }

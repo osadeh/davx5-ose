@@ -326,7 +326,7 @@ fun AccountsScreen(
 @Preview
 fun AccountsScreen_Preview_Empty() {
     AccountsScreen(
-        accountsDrawerHandler = object: AccountsDrawerHandler() {
+        accountsDrawerHandler = object : AccountsDrawerHandler() {
             @Composable
             override fun MenuEntries(snackbarHostState: SnackbarHostState) {
                 Text("Menu entries")
@@ -342,7 +342,7 @@ fun AccountsScreen_Preview_Empty() {
 @Preview
 fun AccountsScreen_Preview_OneAccount() {
     AccountsScreen(
-        accountsDrawerHandler = object: AccountsDrawerHandler() {
+        accountsDrawerHandler = object : AccountsDrawerHandler() {
             @Composable
             override fun MenuEntries(snackbarHostState: SnackbarHostState) {
                 Text("Menu entries")
@@ -407,6 +407,7 @@ fun AccountList(
                                         .alpha(progressAlpha)
                                         .fillMaxWidth()
                                 )
+
                             AccountProgress.Pending,
                             AccountProgress.Idle ->
                                 ProgressBar(
@@ -422,18 +423,18 @@ fun AccountList(
                                     painterResource(R.drawable.ic_launcher_foreground),
                                     contentDescription = null,
                                     modifier = Modifier
-                                        .padding(start=8.dp)
+                                        .padding(start = 8.dp)
                                         .align(Alignment.Start)
                                         .size(36.dp)
                                 )
                             }
                             Column(Modifier.padding(vertical = 4.dp)) {
                                 Text(
-                                    text = "Sirql Account",
+                                    text = stringResource(R.string.account_my_sirql),
                                     style = MaterialTheme.typography.titleLarge,
                                     textAlign = TextAlign.Left,
                                     modifier = Modifier
-                                        .padding(start=4.dp, top = 5.dp)
+                                        .padding(start = 4.dp, top = 5.dp)
                                         .fillMaxWidth()
                                 )
                             }
