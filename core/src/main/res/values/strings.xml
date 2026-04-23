@@ -8,8 +8,8 @@
     <string name="app_name" translatable="false">Sirql</string>
 
     <string name="account_invalid">Account does not exist (anymore)</string>
-    <string name="account_type" translatable="false">bitfire.at.davdroid</string>
-    <string name="account_type_address_book" translatable="false">at.bitfire.davdroid.address_book</string>
+    <string name="account_type" translatable="false">me.sirql</string>
+    <string name="account_type_address_book" translatable="false">me.sirql.address_book</string>
     <string name="account_title_address_book">Sirql Address book</string>
     <string name="account_prefs_use_app">Don\'t change the account here! Directly use the app to manage accounts instead.</string>
     <string name="dialog_delete">Delete</string>
@@ -127,7 +127,7 @@
     <string name="logging_notification_disable">Disable</string>
 
     <!-- AccountsScreen -->
-    <string name="navigation_drawer_subtitle">CalDAV/CardDAV Sync Adapter</string>
+    <string name="navigation_drawer_subtitle">Your Sirql, shared</string>
     <string name="navigation_drawer_about">About / License</string>
     <string name="navigation_drawer_beta_feedback">Beta feedback</string>
     <string name="install_browser">Please install a Web browser</string>
@@ -140,7 +140,7 @@
     <string name="navigation_drawer_community">Community</string>
     <string name="navigation_drawer_support_project">Support the project</string>
     <string name="navigation_drawer_privacy_policy">Privacy policy</string>
-    <string name="account_list_welcome">Connect to you Sirkl</string>
+    <string name="account_list_welcome">Connect to you Sirql</string>
     <string name="account_list_empty">Interact with @sirqlbot on Telegram</string>
 
     <string name="accounts_sync_all">Sync all accounts</string>
@@ -229,7 +229,7 @@
 
     <!-- AccountScreen -->
     <string name="account_invalid_account">Account has been removed</string>
-    <string name="account_carddav">CardDAV</string>
+    <string name="account_carddav">Contacts</string>
     <string name="account_caldav">CalDAV</string>
     <string name="account_webcal">Webcal</string>
     <string name="account_missing_permissions">Additional permissions are required to synchronize these collections.</string>
@@ -243,8 +243,8 @@
     <string name="account_rename_exists_already">Account name already taken</string>
     <string name="account_rename_couldnt_rename">Couldn\'t rename account</string>
     <string name="account_delete">Delete account</string>
-    <string name="account_delete_confirmation_title">Really delete account?</string>
-    <string name="account_delete_confirmation_text">All local copies of address books, calendars and task lists will be deleted.</string>
+    <string name="account_delete_confirmation_title">Sirql Out?</string>
+    <string name="account_delete_confirmation_text">All sirql contacts will be deleted. You can always add the account back.</string>
     <string name="account_synchronize_this_collection">synchronize this collection</string>
     <string name="account_read_only">read-only</string>
     <string name="account_calendar">calendar</string>
@@ -253,6 +253,7 @@
     <string name="account_task_list">tasks</string>
     <string name="account_only_personal">Show only personal</string>
     <string name="account_refresh_collections">Refresh list</string>
+    <string name="account_open_contacts_app">See my Contacts</string>
     <string name="account_webcal_external_app">Webcal subscriptions can be synchronized with external apps.</string>
     <string name="account_no_webcal_handler_found">No Webcal-capable app found</string>
     <string name="account_install_icsx5">Install ICSx⁵</string>

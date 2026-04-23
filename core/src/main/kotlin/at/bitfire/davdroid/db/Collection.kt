@@ -130,7 +130,7 @@ data class Collection(
     val source: HttpUrl? = null,
 
     /** whether this collection has been selected for synchronization */
-    val sync: Boolean = false,
+    val sync: Boolean = true,
 
     /** WebDAV-Push topic */
     val pushTopic: String? = null,
