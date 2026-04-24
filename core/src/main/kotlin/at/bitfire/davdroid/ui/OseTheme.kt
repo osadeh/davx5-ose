@@ -12,8 +12,8 @@ object OseTheme {
 
     // All colors hand-crafted because Material Theme Builder generates unbelievably ugly colors
 
-    val primaryLight = Color(0xFF7cb342)
-    val onPrimaryLight = Color(0xFFffffff)
+    val primaryLight = Color(0xFF05BEFF)
+    val onPrimaryLight = Color(0xFF6813BA)
     val primaryContainerLight = Color(0xFFb4e47d)
     val onPrimaryContainerLight = Color(0xFF232d18)
     val secondaryLight = Color(0xFFff7f2a)

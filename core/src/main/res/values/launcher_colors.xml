@@ -2,4 +2,5 @@
 <resources>
     <color name="primaryColor">#05beff</color>
     <color name="secondaryColor">#6813ba</color>
+    <color name="white">#ffffff</color>
 </resources>

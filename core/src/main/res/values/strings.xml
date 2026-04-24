@@ -127,7 +127,7 @@
     <string name="logging_notification_disable">Disable</string>
 
     <!-- AccountsScreen -->
-    <string name="navigation_drawer_subtitle">Your Sirql, shared</string>
+    <string name="navigation_drawer_subtitle">Your Sirql, Shared</string>
     <string name="navigation_drawer_about">About / License</string>
     <string name="navigation_drawer_beta_feedback">Beta feedback</string>
     <string name="install_browser">Please install a Web browser</string>
