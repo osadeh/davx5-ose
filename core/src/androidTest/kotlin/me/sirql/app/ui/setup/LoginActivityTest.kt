@@ -2,7 +2,7 @@
  * Copyright © All Contributors. See LICENSE and AUTHORS in the root directory for details.
  */
 
-package at.bitfire.davdroid.ui.setup
+package me.sirql.app.ui.setup
 
 import android.content.Intent
 import android.net.Uri

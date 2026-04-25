@@ -2,7 +2,7 @@
  * Copyright © All Contributors. See LICENSE and AUTHORS in the root directory for details.
  */
 
-package at.bitfire.davdroid.di
+package me.sirql.app.di
 
 import me.sirql.app.startup.StartupPlugin
 import dagger.Module

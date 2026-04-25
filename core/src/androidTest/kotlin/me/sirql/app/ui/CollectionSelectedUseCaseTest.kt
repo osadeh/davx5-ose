@@ -2,7 +2,7 @@
  * Copyright © All Contributors. See LICENSE and AUTHORS in the root directory for details.
  */
 
-package at.bitfire.davdroid.ui
+package me.sirql.app.ui
 
 import me.sirql.app.db.Collection
 import me.sirql.app.db.Service

@@ -2,7 +2,7 @@
  * Copyright © All Contributors. See LICENSE and AUTHORS in the root directory for details.
  */
 
-package at.bitfire.davdroid.settings.migration
+package me.sirql.app.settings.migration
 
 import android.accounts.Account
 import android.accounts.AccountManager

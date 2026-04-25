@@ -2,7 +2,7 @@
  * Copyright © All Contributors. See LICENSE and AUTHORS in the root directory for details.
  */
 
-package at.bitfire.davdroid.servicedetection
+package me.sirql.app.servicedetection
 
 import me.sirql.app.db.AppDatabase
 import me.sirql.app.db.Collection

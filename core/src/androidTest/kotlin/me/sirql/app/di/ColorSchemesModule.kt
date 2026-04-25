@@ -2,7 +2,7 @@
  * Copyright © All Contributors. See LICENSE and AUTHORS in the root directory for details.
  */
 
-package at.bitfire.davdroid.di
+package me.sirql.app.di
 
 import androidx.compose.material3.ColorScheme
 import me.sirql.app.di.qualifier.DarkColorScheme

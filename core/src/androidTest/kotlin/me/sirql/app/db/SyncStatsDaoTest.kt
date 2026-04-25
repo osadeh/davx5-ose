@@ -2,7 +2,7 @@
  * Copyright © All Contributors. See LICENSE and AUTHORS in the root directory for details.
  */
 
-package at.bitfire.davdroid.db
+package me.sirql.app.db
 
 import androidx.sqlite.SQLiteException
 import me.sirql.app.sync.SyncDataType

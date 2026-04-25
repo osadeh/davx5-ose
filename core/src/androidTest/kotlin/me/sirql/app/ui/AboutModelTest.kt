@@ -2,7 +2,7 @@
  * Copyright © All Contributors. See LICENSE and AUTHORS in the root directory for details.
  */
 
-package at.bitfire.davdroid.ui
+package me.sirql.app.ui
 
 import android.content.Context
 import me.sirql.app.di.qualifier.IoDispatcher

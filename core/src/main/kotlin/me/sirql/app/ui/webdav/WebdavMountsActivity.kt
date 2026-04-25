@@ -2,7 +2,7 @@
 // * Copyright © All Contributors. See LICENSE and AUTHORS in the root directory for details.
 // */
 //
-//package at.bitfire.davdroid.ui.webdav
+//package me.sirql.app.ui.webdav
 //
 //import android.content.Intent
 //import android.os.Bundle
