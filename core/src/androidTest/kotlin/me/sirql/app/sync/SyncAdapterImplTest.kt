@@ -13,10 +13,10 @@ import android.provider.CalendarContract
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
-import at.bitfire.davdroid.TestUtils
-import at.bitfire.davdroid.sync.account.TestAccount
-import at.bitfire.davdroid.sync.adapter.SyncAdapterImpl
-import at.bitfire.davdroid.sync.worker.SyncWorkerManager
+import me.sirql.app.TestUtils
+import me.sirql.app.sync.account.TestAccount
+import me.sirql.app.sync.adapter.SyncAdapterImpl
+import me.sirql.app.sync.worker.SyncWorkerManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.BindValue
 import dagger.hilt.android.testing.HiltAndroidRule

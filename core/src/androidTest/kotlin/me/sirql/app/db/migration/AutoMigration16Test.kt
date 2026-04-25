@@ -4,8 +4,8 @@
 
 package me.sirql.app.db.migration
 
-import at.bitfire.davdroid.db.Collection.Companion.TYPE_CALENDAR
-import at.bitfire.davdroid.db.Service
+import me.sirql.app.db.Collection.Companion.TYPE_CALENDAR
+import me.sirql.app.db.Service
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

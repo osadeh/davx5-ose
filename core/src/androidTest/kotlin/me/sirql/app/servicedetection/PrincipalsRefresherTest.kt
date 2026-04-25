@@ -4,12 +4,12 @@
 
 package at.bitfire.davdroid.servicedetection
 
-import at.bitfire.davdroid.db.AppDatabase
-import at.bitfire.davdroid.db.Collection
-import at.bitfire.davdroid.db.Principal
-import at.bitfire.davdroid.db.Service
-import at.bitfire.davdroid.network.HttpClientBuilder
-import at.bitfire.davdroid.settings.SettingsManager
+import me.sirql.app.db.AppDatabase
+import me.sirql.app.db.Collection
+import me.sirql.app.db.Principal
+import me.sirql.app.db.Service
+import me.sirql.app.network.HttpClientBuilder
+import me.sirql.app.settings.SettingsManager
 import dagger.hilt.android.testing.BindValue
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

@@ -9,11 +9,11 @@ import android.accounts.AccountManager
 import android.content.Context
 import androidx.test.rule.GrantPermissionRule
 import me.sirql.app.R
-import at.bitfire.davdroid.db.AppDatabase
-import at.bitfire.davdroid.db.Service
-import at.bitfire.davdroid.resource.LocalAddressBook
-import at.bitfire.davdroid.sync.account.TestAccount
-import at.bitfire.davdroid.sync.account.setAndVerifyUserData
+import me.sirql.app.db.AppDatabase
+import me.sirql.app.db.Service
+import me.sirql.app.resource.LocalAddressBook
+import me.sirql.app.sync.account.TestAccount
+import me.sirql.app.sync.account.setAndVerifyUserData
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

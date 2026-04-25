@@ -7,10 +7,10 @@ package me.sirql.app.sync.worker
 import android.accounts.Account
 import android.content.Context
 import androidx.hilt.work.HiltWorkerFactory
-import at.bitfire.davdroid.TestUtils
-import at.bitfire.davdroid.TestUtils.workScheduledOrRunning
-import at.bitfire.davdroid.sync.SyncDataType
-import at.bitfire.davdroid.sync.account.TestAccount
+import me.sirql.app.TestUtils
+import me.sirql.app.TestUtils.workScheduledOrRunning
+import me.sirql.app.sync.SyncDataType
+import me.sirql.app.sync.account.TestAccount
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

@@ -8,10 +8,10 @@ import android.accounts.Account
 import android.accounts.AccountManager
 import android.content.Context
 import me.sirql.app.R
-import at.bitfire.davdroid.db.AppDatabase
-import at.bitfire.davdroid.db.Collection
-import at.bitfire.davdroid.db.Service
-import at.bitfire.davdroid.resource.LocalAddressBook
+import me.sirql.app.db.AppDatabase
+import me.sirql.app.db.Collection
+import me.sirql.app.db.Service
+import me.sirql.app.resource.LocalAddressBook
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

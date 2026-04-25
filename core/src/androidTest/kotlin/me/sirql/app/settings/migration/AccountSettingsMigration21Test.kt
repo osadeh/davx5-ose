@@ -11,7 +11,7 @@ import android.content.SyncRequest
 import android.os.Bundle
 import android.provider.CalendarContract
 import androidx.test.filters.SdkSuppress
-import at.bitfire.davdroid.sync.account.TestAccount
+import me.sirql.app.sync.account.TestAccount
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

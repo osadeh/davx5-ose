@@ -11,7 +11,7 @@ import android.net.Uri
 import android.provider.CalendarContract
 import android.provider.CalendarContract.Calendars
 import androidx.core.content.contentValuesOf
-import at.bitfire.davdroid.sync.account.TestAccount
+import me.sirql.app.sync.account.TestAccount
 import at.bitfire.ical4android.util.MiscUtils.asSyncAdapter
 import at.bitfire.synctools.test.InitCalendarProviderRule
 import dagger.hilt.android.qualifiers.ApplicationContext

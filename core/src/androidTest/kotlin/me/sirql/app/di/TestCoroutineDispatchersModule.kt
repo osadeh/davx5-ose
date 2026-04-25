@@ -5,10 +5,10 @@
 package me.sirql.app.di
 
 import me.sirql.app.di.TestCoroutineDispatchersModule.standardTestDispatcher
-import at.bitfire.davdroid.di.qualifier.DefaultDispatcher
-import at.bitfire.davdroid.di.qualifier.IoDispatcher
-import at.bitfire.davdroid.di.qualifier.MainDispatcher
-import at.bitfire.davdroid.di.qualifier.SyncDispatcher
+import me.sirql.app.di.qualifier.DefaultDispatcher
+import me.sirql.app.di.qualifier.IoDispatcher
+import me.sirql.app.di.qualifier.MainDispatcher
+import me.sirql.app.di.qualifier.SyncDispatcher
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.components.SingletonComponent

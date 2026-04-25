@@ -5,9 +5,9 @@
 package me.sirql.app.sync
 
 import android.accounts.Account
-import at.bitfire.davdroid.settings.AccountSettings
-import at.bitfire.davdroid.settings.Credentials
-import at.bitfire.davdroid.sync.account.TestAccount
+import me.sirql.app.settings.AccountSettings
+import me.sirql.app.settings.Credentials
+import me.sirql.app.sync.account.TestAccount
 import me.sirql.app.util.SensitiveString.Companion.toSensitiveString
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

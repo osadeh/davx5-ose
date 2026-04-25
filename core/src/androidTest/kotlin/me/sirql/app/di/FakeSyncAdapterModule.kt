@@ -5,8 +5,8 @@
 package me.sirql.app.di
 
 import me.sirql.app.sync.FakeSyncAdapter
-import at.bitfire.davdroid.sync.adapter.SyncAdapter
-import at.bitfire.davdroid.sync.adapter.SyncAdapterImpl
+import me.sirql.app.sync.adapter.SyncAdapter
+import me.sirql.app.sync.adapter.SyncAdapterImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.components.SingletonComponent

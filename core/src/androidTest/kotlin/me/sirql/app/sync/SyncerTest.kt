@@ -6,7 +6,7 @@ package me.sirql.app.sync
 
 import android.accounts.Account
 import android.content.ContentProviderClient
-import at.bitfire.davdroid.resource.LocalDataStore
+import me.sirql.app.resource.LocalDataStore
 import io.mockk.every
 import io.mockk.impl.annotations.InjectMockKs
 import io.mockk.impl.annotations.RelaxedMockK

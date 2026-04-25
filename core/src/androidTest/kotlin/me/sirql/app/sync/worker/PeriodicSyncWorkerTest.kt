@@ -13,9 +13,9 @@ import androidx.work.WorkerParameters
 import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.workDataOf
 import me.sirql.app.R
-import at.bitfire.davdroid.TestUtils
-import at.bitfire.davdroid.sync.SyncDataType
-import at.bitfire.davdroid.sync.account.TestAccount
+import me.sirql.app.TestUtils
+import me.sirql.app.sync.SyncDataType
+import me.sirql.app.sync.account.TestAccount
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

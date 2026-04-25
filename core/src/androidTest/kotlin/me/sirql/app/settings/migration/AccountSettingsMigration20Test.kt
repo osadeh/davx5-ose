@@ -13,12 +13,12 @@ import android.provider.CalendarContract.Calendars
 import androidx.core.content.contentValuesOf
 import androidx.core.database.getLongOrNull
 import androidx.test.rule.GrantPermissionRule
-import at.bitfire.davdroid.db.AppDatabase
-import at.bitfire.davdroid.db.Service
-import at.bitfire.davdroid.resource.LocalAddressBook
-import at.bitfire.davdroid.resource.LocalCalendarStore
+import me.sirql.app.db.AppDatabase
+import me.sirql.app.db.Service
+import me.sirql.app.resource.LocalAddressBook
+import me.sirql.app.resource.LocalCalendarStore
 import me.sirql.app.resource.LocalTestAddressBookProvider
-import at.bitfire.davdroid.sync.account.setAndVerifyUserData
+import me.sirql.app.sync.account.setAndVerifyUserData
 import at.bitfire.ical4android.util.MiscUtils.asSyncAdapter
 import at.bitfire.vcard4android.GroupMethod
 import dagger.hilt.android.qualifiers.ApplicationContext

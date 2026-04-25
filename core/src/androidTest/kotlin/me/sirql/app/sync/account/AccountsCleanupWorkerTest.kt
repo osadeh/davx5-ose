@@ -11,11 +11,11 @@ import android.os.Bundle
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.testing.TestListenableWorkerBuilder
 import me.sirql.app.R
-import at.bitfire.davdroid.TestUtils
-import at.bitfire.davdroid.db.AppDatabase
-import at.bitfire.davdroid.db.Service
-import at.bitfire.davdroid.resource.LocalAddressBook
-import at.bitfire.davdroid.settings.SettingsManager
+import me.sirql.app.TestUtils
+import me.sirql.app.db.AppDatabase
+import me.sirql.app.db.Service
+import me.sirql.app.resource.LocalAddressBook
+import me.sirql.app.settings.SettingsManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

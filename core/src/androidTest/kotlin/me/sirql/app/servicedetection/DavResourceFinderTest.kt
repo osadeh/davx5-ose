@@ -7,9 +7,9 @@ package me.sirql.app.servicedetection
 import at.bitfire.dav4jvm.okhttp.DavResource
 import at.bitfire.dav4jvm.property.carddav.CardDAV
 import at.bitfire.dav4jvm.property.webdav.WebDAV
-import at.bitfire.davdroid.network.HttpClientBuilder
-import at.bitfire.davdroid.servicedetection.DavResourceFinder.Configuration.ServiceInfo
-import at.bitfire.davdroid.settings.Credentials
+import me.sirql.app.network.HttpClientBuilder
+import me.sirql.app.servicedetection.DavResourceFinder.Configuration.ServiceInfo
+import me.sirql.app.settings.Credentials
 import me.sirql.app.util.SensitiveString.Companion.toSensitiveString
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

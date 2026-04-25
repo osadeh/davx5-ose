@@ -4,12 +4,12 @@
 
 package at.bitfire.davdroid.ui
 
-import at.bitfire.davdroid.db.Collection
-import at.bitfire.davdroid.db.Service
-import at.bitfire.davdroid.push.PushRegistrationManager
-import at.bitfire.davdroid.repository.DavCollectionRepository
-import at.bitfire.davdroid.repository.DavServiceRepository
-import at.bitfire.davdroid.sync.worker.SyncWorkerManager
+import me.sirql.app.db.Collection
+import me.sirql.app.db.Service
+import me.sirql.app.push.PushRegistrationManager
+import me.sirql.app.repository.DavCollectionRepository
+import me.sirql.app.repository.DavServiceRepository
+import me.sirql.app.sync.worker.SyncWorkerManager
 import dagger.hilt.android.testing.BindValue
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

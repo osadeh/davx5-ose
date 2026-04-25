@@ -6,8 +6,8 @@ package me.sirql.app.settings
 
 import android.accounts.AccountManager
 import android.content.Context
-import at.bitfire.davdroid.TestUtils
-import at.bitfire.davdroid.sync.account.TestAccount
+import me.sirql.app.TestUtils
+import me.sirql.app.sync.account.TestAccount
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

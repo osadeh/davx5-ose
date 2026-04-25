@@ -7,7 +7,7 @@ import android.accounts.Account
 import android.accounts.AccountManager
 import androidx.test.platform.app.InstrumentationRegistry
 import me.sirql.app.R
-import at.bitfire.davdroid.settings.AccountSettings
+import me.sirql.app.settings.AccountSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 

@@ -4,7 +4,7 @@
 
 package me.sirql.app.webdav
 
-import at.bitfire.davdroid.settings.Credentials
+import me.sirql.app.settings.Credentials
 import me.sirql.app.util.SensitiveString.Companion.toSensitiveString
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

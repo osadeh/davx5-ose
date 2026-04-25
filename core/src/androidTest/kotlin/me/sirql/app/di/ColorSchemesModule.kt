@@ -5,9 +5,9 @@
 package at.bitfire.davdroid.di
 
 import androidx.compose.material3.ColorScheme
-import at.bitfire.davdroid.di.qualifier.DarkColorScheme
-import at.bitfire.davdroid.di.qualifier.LightColorScheme
-import at.bitfire.davdroid.ui.OseTheme
+import me.sirql.app.di.qualifier.DarkColorScheme
+import me.sirql.app.di.qualifier.LightColorScheme
+import me.sirql.app.ui.OseTheme
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

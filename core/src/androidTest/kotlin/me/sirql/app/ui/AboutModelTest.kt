@@ -5,8 +5,8 @@
 package at.bitfire.davdroid.ui
 
 import android.content.Context
-import at.bitfire.davdroid.di.qualifier.IoDispatcher
-import at.bitfire.davdroid.ui.about.AboutModel
+import me.sirql.app.di.qualifier.IoDispatcher
+import me.sirql.app.ui.about.AboutModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

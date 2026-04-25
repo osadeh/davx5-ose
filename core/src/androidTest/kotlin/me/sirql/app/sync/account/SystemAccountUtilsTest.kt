@@ -9,7 +9,7 @@ import android.accounts.AccountManager
 import android.content.Context
 import android.os.Bundle
 import me.sirql.app.R
-import at.bitfire.davdroid.settings.SettingsManager
+import me.sirql.app.settings.SettingsManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest

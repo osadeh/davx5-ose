@@ -15,10 +15,10 @@
 //import androidx.core.text.HtmlCompat
 //import androidx.lifecycle.compose.collectAsStateWithLifecycle
 //import me.sirql.app.R
-//import at.bitfire.davdroid.settings.SettingsManager
-//import at.bitfire.davdroid.ui.UiUtils.toAnnotatedString
-//import at.bitfire.davdroid.ui.composable.ActionCard
-//import at.bitfire.davdroid.ui.composable.FlavorComposable
+//import me.sirql.app.settings.SettingsManager
+//import me.sirql.app.ui.UiUtils.toAnnotatedString
+//import me.sirql.app.ui.composable.ActionCard
+//import me.sirql.app.ui.composable.FlavorComposable
 //import dagger.Binds
 //import dagger.Module
 //import dagger.hilt.InstallIn

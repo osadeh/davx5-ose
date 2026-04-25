@@ -5,7 +5,7 @@
 package at.bitfire.davdroid.db
 
 import androidx.sqlite.SQLiteException
-import at.bitfire.davdroid.sync.SyncDataType
+import me.sirql.app.sync.SyncDataType
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.test.runTest
