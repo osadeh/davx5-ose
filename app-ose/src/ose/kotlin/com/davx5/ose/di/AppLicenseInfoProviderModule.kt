@@ -4,7 +4,7 @@
 
 package com.davx5.ose.di
 
-import at.bitfire.davdroid.ui.about.AboutActivity
+import me.sirql.app.ui.about.AboutActivity
 import com.davx5.ose.ui.about.OpenSourceLicenseInfoProvider
 import dagger.Binds
 import dagger.Module

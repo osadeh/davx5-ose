@@ -17,9 +17,9 @@ import androidx.core.text.HtmlCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import at.bitfire.davdroid.di.qualifier.IoDispatcher
-import at.bitfire.davdroid.ui.UiUtils.toAnnotatedString
-import at.bitfire.davdroid.ui.about.AboutActivity
+import me.sirql.app.di.qualifier.IoDispatcher
+import me.sirql.app.ui.UiUtils.toAnnotatedString
+import me.sirql.app.ui.about.AboutActivity
 import com.google.common.io.CharStreams
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext

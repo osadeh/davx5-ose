@@ -4,8 +4,8 @@
 
 package com.davx5.ose.di
 
-import at.bitfire.davdroid.ui.setup.LoginTypesProvider
-import at.bitfire.davdroid.ui.setup.StandardLoginTypesProvider
+import me.sirql.app.ui.setup.LoginTypesProvider
+import me.sirql.app.ui.setup.StandardLoginTypesProvider
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

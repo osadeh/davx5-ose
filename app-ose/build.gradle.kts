@@ -17,10 +17,11 @@ android {
         minSdk = 24        // Android 7.0
         targetSdk = 36     // Android 16
 
-        applicationId = "at.bitfire.davdroid"
+        applicationId = "me.sirql.app"
 
-        versionCode = 405110001
-        versionName = "4.5.11-rc.1"
+        // versionCode = major * 10000 + minor * 100 + patch
+        versionCode = 10000
+        versionName = "1.0.0"
 
         base.archivesName = "davx5-$versionCode-$versionName"
 

@@ -8,9 +8,9 @@ import android.content.Context
 import at.bitfire.cert4android.CustomCertManager
 import at.bitfire.cert4android.CustomCertStore
 import at.bitfire.cert4android.SettingsProvider
-import at.bitfire.davdroid.settings.Settings
-import at.bitfire.davdroid.settings.SettingsManager
-import at.bitfire.davdroid.ui.ForegroundTracker
+import me.sirql.app.settings.Settings
+import me.sirql.app.settings.SettingsManager
+import me.sirql.app.ui.ForegroundTracker
 import dagger.Module
 import dagger.Provides
 import dagger.Reusable

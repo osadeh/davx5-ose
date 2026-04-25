@@ -4,11 +4,11 @@
 
 package com.davx5.ose.ui.intro
 
-import at.bitfire.davdroid.ui.intro.BackupsPage
-import at.bitfire.davdroid.ui.intro.BatteryOptimizationsPage
-import at.bitfire.davdroid.ui.intro.IntroPageFactory
-import at.bitfire.davdroid.ui.intro.PermissionsIntroPage
-import at.bitfire.davdroid.ui.intro.WelcomePage
+import me.sirql.app.ui.intro.BackupsPage
+import me.sirql.app.ui.intro.BatteryOptimizationsPage
+import me.sirql.app.ui.intro.IntroPageFactory
+import me.sirql.app.ui.intro.PermissionsIntroPage
+import me.sirql.app.ui.intro.WelcomePage
 import javax.inject.Inject
 
 class OseIntroPageFactory @Inject constructor(

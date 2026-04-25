@@ -43,7 +43,7 @@ android {
     }
 
     // Java namespace for our classes (not to be confused with Android package ID)
-    namespace = "at.bitfire.davdroid"
+    namespace = "me.sirql.app"
 
     buildTypes {
         getByName("release") {

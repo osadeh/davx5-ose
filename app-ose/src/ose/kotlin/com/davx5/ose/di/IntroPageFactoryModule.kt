@@ -4,7 +4,7 @@
 
 package com.davx5.ose.di
 
-import at.bitfire.davdroid.ui.intro.IntroPageFactory
+import me.sirql.app.ui.intro.IntroPageFactory
 import com.davx5.ose.ui.intro.OseIntroPageFactory
 import dagger.Binds
 import dagger.Module

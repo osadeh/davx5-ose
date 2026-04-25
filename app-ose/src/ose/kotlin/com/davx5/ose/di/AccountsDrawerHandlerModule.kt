@@ -4,8 +4,8 @@
 
 package com.davx5.ose.di
 
-import at.bitfire.davdroid.ui.AccountsDrawerHandler
-import at.bitfire.davdroid.ui.OseAccountsDrawerHandler
+import me.sirql.app.ui.AccountsDrawerHandler
+import me.sirql.app.ui.OseAccountsDrawerHandler
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

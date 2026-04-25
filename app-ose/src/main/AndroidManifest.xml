@@ -24,7 +24,7 @@
         </provider>
 
         <provider
-                android:name="at.bitfire.davdroid.webdav.DavDocumentsProvider"
+                android:name="me.sirql.app.webdav.DavDocumentsProvider"
                 android:authorities="${webdavAuthority}"
                 android:exported="true"
                 android:grantUriPermissions="true"

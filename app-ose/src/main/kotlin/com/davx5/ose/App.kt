@@ -5,7 +5,7 @@
 package com.davx5.ose
 
 import androidx.work.Configuration
-import at.bitfire.davdroid.CoreApp
+import me.sirql.app.CoreApp
 import dagger.hilt.android.HiltAndroidApp
 
 /**
