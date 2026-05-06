@@ -69,7 +69,7 @@ object UrlLogin : LoginType {
             canContinue = uiState.canContinue,
             onLogin = {
                 if (uiState.canContinue)
-                    onLogin(uiState.asLoginInfo())
+                    onLogin(uiState.asLoginInfo().copy(suggestedAccountName = initialLoginInfo.suggestedAccountName))
             }
         )
     }

@@ -85,6 +85,7 @@ class LoginActivity @Inject constructor(): AppCompatActivity() {
             var givenUri: String? = null
             var givenUsername: String? = null
             var givenPassword: String? = null
+            var givenAccountName: String? = null
 
             // extract URI or email and optionally username/password from Intent data
             val logger = Logger.getGlobal()
@@ -108,6 +109,9 @@ class LoginActivity @Inject constructor(): AppCompatActivity() {
                             givenUsername = userInfo.getOrNull(0)
                             givenPassword = userInfo.getOrNull(1)
                         }
+
+                        // extract account name from query param
+                        givenAccountName = uri.getQueryParameter("accountName")
 
                         // use real scheme, drop user info and fragment
                         givenUri = try {
@@ -141,7 +145,8 @@ class LoginActivity @Inject constructor(): AppCompatActivity() {
                 credentials = Credentials(
                     username = givenUsername,
                     password = givenPassword?.toSensitiveString()
-                )
+                ),
+                suggestedAccountName = givenAccountName
             )
         }
 
