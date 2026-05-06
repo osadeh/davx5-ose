@@ -141,7 +141,6 @@
     <string name="navigation_drawer_support_project">Support the project</string>
     <string name="navigation_drawer_privacy_policy">Privacy policy</string>
     <string name="account_list_welcome">Connect to your Sirql</string>
-    <string name="account_list_empty">Interact with @sirqlbot on Telegram</string>
 
     <string name="accounts_sync_all">Sync all accounts</string>
     <string name="keep_android_open"><![CDATA[Android’s openness is under threat. Learn how you can help at <a href="bot">keepandroidopen.org</a>.]]></string>
