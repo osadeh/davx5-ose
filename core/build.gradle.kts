@@ -121,6 +121,7 @@ dependencies {
     implementation(libs.androidx.preference)
     implementation(libs.androidx.security)
     implementation(libs.androidx.work.base)
+    implementation(libs.google.installreferrer)
 
     // Jetpack Compose
     implementation(libs.compose.accompanist.permissions)

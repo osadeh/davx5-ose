@@ -20,15 +20,15 @@ android {
         applicationId = "me.sirql.app"
 
         // versionCode = major * 10000 + minor * 100 + patch
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10003
+        versionName = "1.0.3"
 
-        base.archivesName = "davx5-$versionCode-$versionName"
+        base.archivesName = "sirql-$versionCode-$versionName"
 
         /* Android prevents having two apps installed with the same provider authority name. In that case,
-        Google Play just shows a generic "Can't install DAVx5" message. So we derive the authority names
+        Google Play just shows a generic "Can't install Sirql" message. So we derive the authority names
         from the package ID, so that the build variants (and clones) have their own authority names and
-        can be installed beside DAVx5. */
+        can be installed beside Sirql. */
         val webdavAuthority = "${applicationId}.webdav"
         val debugInfoAuthority = "${applicationId}.debug"
         manifestPlaceholders["webdavAuthority"] = webdavAuthority
@@ -87,11 +87,11 @@ android {
     }
 
     signingConfigs {
-        create("bitfire") {
-            storeFile = file(System.getenv("ANDROID_KEYSTORE") ?: "/dev/null")
-            storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("ANDROID_KEY_ALIAS")
-            keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+        create("sirql.me") {
+            storeFile = file("/Users/osadeh/work/git/sirql/sirql-google-play.jks")
+            storePassword = "9Bn-Z9Rnt@@xK4ubUyNY"
+            keyAlias = "sirql.me"
+            keyPassword = "9Bn-Z9Rnt@@xK4ubUyNY"
         }
     }
 
@@ -103,7 +103,7 @@ android {
             isShrinkResources = true
 
             // must be after signingConfigs {} block
-            signingConfig = signingConfigs.findByName("bitfire")
+            signingConfig = signingConfigs.findByName("sirql.me")
         }
     }
 }
